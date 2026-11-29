@@ -18,6 +18,8 @@ export default function AvatarStage() {
   const wrap = useRef<HTMLDivElement>(null)
   const aboutTop = useRef(1)
   const [active, setActive] = useState(true)
+  // Fica invisível até o primeiro quadro ser desenhado; depois entra com fade (sem "pipocar")
+  const [painted, setPainted] = useState(false)
 
   useEffect(() => {
     attachPointer()
@@ -53,6 +55,10 @@ export default function AvatarStage() {
 
   return (
     <div ref={wrap} className="avatar-stage pointer-events-none fixed inset-0 z-0" aria-hidden="true">
+      <div
+        className="size-full transition-[opacity,transform] duration-700 ease-out"
+        style={{ opacity: painted ? 1 : 0, transform: painted ? 'none' : 'translateY(12px) scale(0.98)' }}
+      >
       <Canvas
         dpr={mobile ? [1, 1.25] : [1, 1.75]}
         shadows
@@ -61,13 +67,22 @@ export default function AvatarStage() {
         frameloop={!active ? 'never' : reduced ? 'demand' : 'always'}
       >
         <Lights mobile={mobile} />
-        <HeroScene reduced={reduced} aboutTop={aboutTop} />
+        <HeroScene reduced={reduced} aboutTop={aboutTop} onPainted={() => setPainted(true)} />
       </Canvas>
+      </div>
     </div>
   )
 }
 
-function HeroScene({ reduced, aboutTop }: { reduced: boolean; aboutTop: RefObject<number> }) {
+function HeroScene({
+  reduced,
+  aboutTop,
+  onPainted,
+}: {
+  reduced: boolean
+  aboutTop: RefObject<number>
+  onPainted: () => void
+}) {
   const camera = useThree((s) => s.camera) as THREE.PerspectiveCamera
   const size = useThree((s) => s.size)
   const look = useRef<Look>({ yaw: 0, pitch: 0 })
@@ -76,7 +91,19 @@ function HeroScene({ reduced, aboutTop }: { reduced: boolean; aboutTop: RefObjec
   const halo = useRef<THREE.Mesh>(null)
   const { theme } = useTheme()
 
+  const marked = useRef(false)
+
   useFrame((state) => {
+    // Marca de desempenho: momento do primeiro quadro do avatar (visível no DevTools > Performance)
+    if (!marked.current) {
+      marked.current = true
+      performance.mark('avatar:first-frame')
+      // Próximo quadro = o primeiro já foi desenhado (inclui compilação de shaders)
+      requestAnimationFrame(() => {
+        performance.mark('avatar:painted')
+        onPainted()
+      })
+    }
     const t = state.clock.elapsedTime
     const aspect = size.width / size.height
     const zoom = smoothstep(0, 1, window.scrollY / Math.max(aboutTop.current, 1))

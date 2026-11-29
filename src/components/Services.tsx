@@ -1,11 +1,36 @@
 import { ChevronDown } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
-import { lazy, Suspense, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { services } from '../data/services'
 import { useI18n } from '../i18n/I18nProvider'
 import { MixTitle, Reveal, TechTag } from './ui'
 
 const DeskStage = lazy(() => import('../three/DeskStage'))
+
+/** Renderiza os filhos só quando o bloco chega a ~1 tela de distância (e mantém depois) */
+function NearViewport({ children }: { children: ReactNode }) {
+  const ref = useRef<HTMLDivElement>(null)
+  const [near, setNear] = useState(false)
+
+  useEffect(() => {
+    const el = ref.current
+    if (!el || near) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) setNear(true)
+      },
+      { rootMargin: '100% 0px' },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [near])
+
+  return (
+    <div ref={ref} className="absolute inset-0">
+      {near && children}
+    </div>
+  )
+}
 
 export function Services() {
   const { t, l } = useI18n()
@@ -19,9 +44,12 @@ export function Services() {
         <div className="mt-12 grid items-center gap-10 lg:grid-cols-[1.1fr_1fr]">
           <div id="desk-stage" className="relative aspect-[16/11] w-full">
             <div className="bg-grid absolute inset-0" aria-hidden="true" />
-            <Suspense fallback={null}>
-              <DeskStage />
-            </Suspense>
+            {/* A cena da mesa só é criada perto de entrar na tela: não compete com o avatar do topo */}
+            <NearViewport>
+              <Suspense fallback={null}>
+                <DeskStage />
+              </Suspense>
+            </NearViewport>
           </div>
 
           <div className="space-y-4">
