@@ -1,0 +1,150 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* ---------- Tokens de cor (claro / escuro) ---------- */
+:root {
+  /* Cor de marca: verde floresta #2F4A3A (preenchimentos, botões, avatar) */
+  --brand: #2f4a3a;
+  --brand-ink: #f4f1ea;
+
+  /* Tema claro: areia #E8D8B9 */
+  --bg: #e8d8b9;
+  --surface: #f3ead8;
+  --surface-2: #ddcaa5;
+  --ink: #1d1a14;
+  --muted: #5b5244;
+  --line: #cbb791;
+  /* Destaque em textos e linhas */
+  --accent: #2f4a3a;
+  --accent-2: #9a7a3a;
+  --glow: rgba(47, 74, 58, 0.2);
+  color-scheme: light;
+}
+
+[data-theme='dark'] {
+  --bg: #0d110f;
+  --surface: #141a17;
+  --surface-2: #1b231f;
+  --ink: #eef2ee;
+  --muted: #97a59d;
+  --line: #25302a;
+  /* No fundo escuro o #2F4A3A some como texto: usamos um tom mais claro do mesmo verde */
+  --accent: #8cbf9e;
+  --accent-2: #d4b26a;
+  --brand-ink: #eef2ee;
+  --glow: rgba(140, 191, 158, 0.18);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-2: var(--accent-2);
+  --color-brand: var(--brand);
+  --color-brand-ink: var(--brand-ink);
+
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-display: 'Space Grotesk', 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-script: 'Caveat', cursive;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+::selection {
+  background: var(--brand);
+  color: var(--brand-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Grade sutil no fundo */
+.bg-grid {
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+  opacity: 0.35;
+}
+
+/* Cantos "de mira" usados nos cards */
+.corners {
+  position: relative;
+}
+.corners::before,
+.corners::after {
+  content: '';
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-color: var(--accent);
+  border-style: solid;
+  pointer-events: none;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease;
+}
+.corners::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+.corners::after {
+  bottom: -1px;
+  right: -1px;
+  border-width: 0 2px 2px 0;
+}
+.corners:hover::before,
+.corners:hover::after {
+  width: 28px;
+  height: 28px;
+}
+
+/* Ícones pretos do Devicon ficam visíveis no tema escuro */
+[data-theme='dark'] .invert-dark {
+  filter: invert(1) brightness(1.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Texto do hero some conforme a rolagem (--hero-out vem do App) */
+.hero-fade {
+  opacity: calc(1 - var(--hero-out, 0));
+  transform: translateY(calc(var(--hero-out, 0) * -40px));
+}
