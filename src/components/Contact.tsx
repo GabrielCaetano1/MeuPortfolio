@@ -40,7 +40,7 @@ export function Contact() {
         <Reveal delay={0.1} className="mt-10 flex flex-wrap justify-center gap-3">
           {profile.email && (
             <ButtonLink href={`mailto:${profile.email}`} external={false}>
-              <Mail size={16} /> {profile.email}
+              <Mail size={16} /> {t('contact.email')} <ArrowUpRight size={15} />
             </ButtonLink>
           )}
           <ButtonLink href={profile.linkedin} variant={profile.email ? 'ghost' : 'solid'}>

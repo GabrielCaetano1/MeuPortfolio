@@ -52,6 +52,7 @@ export const en: Dict = {
   'contact.t1': "Let's",
   'contact.t2': 'talk?',
   'contact.text': 'Open to opportunities, freelance work and collaborations. Reach me through any of the channels below.',
+  'contact.email': 'Email',
   'contact.cv': 'Download résumé',
 
   'footer.made': 'Built with React, TypeScript and Three.js',

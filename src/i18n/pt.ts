@@ -51,6 +51,7 @@ export const pt = {
   'contact.t1': 'Vamos',
   'contact.t2': 'conversar?',
   'contact.text': 'Aberto a oportunidades, freelas e colaborações. Me chama por qualquer um dos canais abaixo.',
+  'contact.email': 'E-mail',
   'contact.cv': 'Baixar currículo',
 
   'footer.made': 'Feito com React, TypeScript e Three.js',

@@ -18,7 +18,10 @@ export function Career() {
             </h3>
             <ol className="relative border-l border-line">
               {jobs.map((job, i) => {
-                const period = [job.start, job.end || t('career.now')].filter(Boolean).join(' — ')
+                const period =
+                  job.end && job.end === job.start
+                    ? job.start
+                    : [job.start, job.end || t('career.now')].filter(Boolean).join(' — ')
                 return (
                   <Reveal as="li" key={job.company + i} delay={i * 0.08} className="relative pb-10 pl-8">
                       <span

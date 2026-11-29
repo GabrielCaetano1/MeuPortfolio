@@ -6,8 +6,7 @@ export const profile = {
   location: { pt: 'Fortaleza · CE', en: 'Fortaleza · Brazil' } satisfies L,
   stackLine: 'react · typescript · c# · python',
 
-  // TODO: defina o e-mail público de contato. Vazio = links de e-mail ficam ocultos.
-  email: '',
+  email: 'gabrielcaetano2319@gmail.com',
   github: 'https://github.com/GabrielCaetano1',
   linkedin: 'https://www.linkedin.com/in/gabriel-caetano-492a512bb/',
   // TODO: coloque o PDF em public/cv.pdf e troque para '/cv.pdf'. Vazio = botão oculto.
