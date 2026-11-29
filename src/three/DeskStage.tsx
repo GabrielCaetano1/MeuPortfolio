@@ -50,11 +50,29 @@ function DeskScene({ container, reduced }: { container: RefObject<HTMLDivElement
   const projected = useRef(new THREE.Vector3())
   const rectRef = useRef({ top: 0, left: 0, width: 1, height: 1 })
   const screen = useCodeScreen()
+  const monsterMat = useMemo(
+    () =>
+      new THREE.MeshStandardMaterial({
+        map: createMonsterUltraTexture(),
+        roughness: 0.34,
+        metalness: 0.22,
+      }),
+    [],
+  )
   const { theme } = useTheme()
 
   useEffect(() => {
     camera.lookAt(0, 1.1, 0)
   }, [camera])
+
+  useEffect(
+    () => () => {
+      screen.texture.dispose()
+      monsterMat.map?.dispose()
+      monsterMat.dispose()
+    },
+    [screen, monsterMat],
+  )
 
   useEffect(() => {
     const syncRect = () => {
@@ -87,7 +105,7 @@ function DeskScene({ container, reduced }: { container: RefObject<HTMLDivElement
     }
     props.current.forEach((g, i) => {
       if (!g) return
-      const s = reduced ? 1 : smoothstep(0.25 + i * 0.1, 0.55 + i * 0.1, p)
+      const s = reduced ? 1 : smoothstep(0.2 + i * 0.08, 0.5 + i * 0.08, p)
       g.scale.setScalar(Math.max(s, 0.0001))
     })
 
@@ -166,19 +184,22 @@ function DeskScene({ container, reduced }: { container: RefObject<HTMLDivElement
         </group>
       </group>
 
-      {/* Monitor lateral com código rolando */}
+      {/* Monitor lateral virado para o avatar, com suporte VESA visível atrás */}
       <group
         ref={(g) => {
           props.current[1] = g
         }}
-        position={[-2.05, 0, -0.55]}
-        rotation={[0, 0.5, 0]}
+        position={[-2.05, 0, -0.3]}
+        rotation={[0, 2.25, 0]}
       >
         <Part color={PALETTE.phones} position={[0, 0.03, 0]} outline={0.02}>
           <boxGeometry args={[0.7, 0.06, 0.45]} />
         </Part>
-        <Part color={PALETTE.phones} position={[0, 0.45, -0.05]} outline={0.02}>
-          <boxGeometry args={[0.12, 0.85, 0.08]} />
+        <Part color={PALETTE.phones} position={[0, 0.65, -0.055]} outline={0.02}>
+          <boxGeometry args={[0.12, 1.25, 0.08]} />
+        </Part>
+        <Part color={PALETTE.phonesSoft} position={[0, 1.28, -0.05]} outline={0.015}>
+          <boxGeometry args={[0.42, 0.36, 0.045]} />
         </Part>
         <Part color={PALETTE.phones} position={[0, 1.3, 0]} outline={0.025}>
           <boxGeometry args={[1.8, 1.15, 0.08]} />
@@ -187,6 +208,40 @@ function DeskScene({ container, reduced }: { container: RefObject<HTMLDivElement
           <planeGeometry args={[1.68, 1.03]} />
           <meshBasicMaterial map={screen.texture} toneMapped={false} />
         </mesh>
+      </group>
+
+      {/* Latinha de Monster Energy Ultra (branca/prata) na esquerda da mesa */}
+      <group
+        ref={(g) => {
+          props.current[4] = g
+        }}
+        position={[-1.22, 0, 0.42]}
+        rotation={[0, 0.22, 0]}
+      >
+        <mesh position={[0, 0.245, 0]} material={monsterMat} castShadow receiveShadow>
+          <cylinderGeometry args={[0.115, 0.115, 0.44, 24, 1, true, Math.PI]} />
+        </mesh>
+        <Part color={PALETTE.silver} roughness={0.22} metalness={0.85} position={[0, 0.487, 0]}>
+          <cylinderGeometry args={[0.096, 0.115, 0.045, 24]} />
+        </Part>
+        <Part color={PALETTE.silver} roughness={0.22} metalness={0.85} position={[0, 0.512, 0]}>
+          <cylinderGeometry args={[0.096, 0.096, 0.01, 24]} />
+        </Part>
+        <Part
+          color={PALETTE.silver}
+          roughness={0.2}
+          metalness={0.88}
+          position={[0, 0.514, 0]}
+          rotation={[Math.PI / 2, 0, 0]}
+        >
+          <torusGeometry args={[0.094, 0.008, 8, 24]} />
+        </Part>
+        <Part color="#141618" roughness={0.35} metalness={0.6} position={[0.01, 0.522, 0.01]}>
+          <boxGeometry args={[0.036, 0.008, 0.062]} />
+        </Part>
+        <Part color={PALETTE.silver} roughness={0.24} metalness={0.85} position={[0, 0.0125, 0]}>
+          <cylinderGeometry args={[0.115, 0.098, 0.025, 24]} />
+        </Part>
       </group>
 
       {/* Caneca */}
@@ -310,4 +365,127 @@ function createCodeScreen() {
       },
     }
   }
+}
+
+/* ---------- Rótulo procedural da latinha Monster Energy Ultra (branca/prata) ---------- */
+function createMonsterUltraTexture() {
+  const w = 512
+  const h = 256
+  const canvas = document.createElement('canvas')
+  canvas.width = w
+  canvas.height = h
+  const ctx = canvas.getContext('2d')!
+  const cx = w / 2
+
+  // Fundo branco/prata perolado com leve sombreamento cilíndrico
+  const bg = ctx.createLinearGradient(0, 0, w, 0)
+  bg.addColorStop(0, '#dde1e6')
+  bg.addColorStop(0.35, '#f2f4f7')
+  bg.addColorStop(0.5, '#f8f9fb')
+  bg.addColorStop(0.65, '#f2f4f7')
+  bg.addColorStop(1, '#dde1e6')
+  ctx.fillStyle = bg
+  ctx.fillRect(0, 0, w, h)
+
+  // Arabescos sutis cinza-prata nas laterais e topo da Ultra
+  ctx.strokeStyle = 'rgba(148, 156, 168, 0.42)'
+  ctx.lineWidth = 2.2
+  for (const dir of [-1, 1]) {
+    for (let i = 0; i < 6; i++) {
+      const x0 = cx + dir * (66 + (i % 3) * 28)
+      const y0 = 36 + i * 32
+      ctx.beginPath()
+      ctx.arc(x0, y0, 14 + (i % 2) * 8, 0, Math.PI * 1.4)
+      ctx.stroke()
+    }
+  }
+  ctx.fillStyle = 'rgba(148, 156, 168, 0.25)'
+  ctx.fillRect(0, 0, w, 16)
+
+  // Faixa superior discreta com detalhe azul ciano
+  ctx.fillStyle = '#1d2126'
+  ctx.font = 'bold 9px sans-serif'
+  ctx.textAlign = 'center'
+  ctx.fillText('GUARANÁ   INOSITOL', cx, 26)
+  ctx.fillStyle = '#19b5cf'
+  ctx.beginPath()
+  ctx.arc(cx - 2, 23, 2.2, 0, Math.PI * 2)
+  ctx.fill()
+
+  // Garra "M" icônica em gradiente prata metálico com contorno preto
+  const drawClaw = (pts: [number, number][]) => {
+    const grad = ctx.createLinearGradient(0, 42, 0, 174)
+    grad.addColorStop(0, '#eef1f5')
+    grad.addColorStop(0.5, '#b6bec8')
+    grad.addColorStop(1, '#dce1e8')
+    ctx.beginPath()
+    ctx.moveTo(pts[0][0], pts[0][1])
+    for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i][0], pts[i][1])
+    ctx.closePath()
+    ctx.fillStyle = grad
+    ctx.fill()
+    ctx.lineWidth = 3.5
+    ctx.lineJoin = 'round'
+    ctx.strokeStyle = '#111315'
+    ctx.stroke()
+  }
+
+  // Garra esquerda (com gancho superior)
+  drawClaw([
+    [cx - 50, 56],
+    [cx - 34, 46],
+    [cx - 22, 54],
+    [cx - 20, 88],
+    [cx - 23, 128],
+    [cx - 20, 162],
+    [cx - 28, 168],
+    [cx - 34, 130],
+    [cx - 32, 72],
+    [cx - 48, 66],
+  ])
+  // Garra central
+  drawClaw([
+    [cx - 10, 44],
+    [cx + 6, 42],
+    [cx + 12, 54],
+    [cx + 9, 102],
+    [cx + 11, 148],
+    [cx + 2, 176],
+    [cx - 7, 152],
+    [cx - 6, 98],
+    [cx - 11, 60],
+  ])
+  // Garra direita
+  drawClaw([
+    [cx + 18, 48],
+    [cx + 36, 44],
+    [cx + 42, 56],
+    [cx + 35, 96],
+    [cx + 37, 138],
+    [cx + 30, 166],
+    [cx + 22, 144],
+    [cx + 24, 96],
+    [cx + 20, 62],
+  ])
+
+  // Tipografia MONSTER / ENERGY / ULTRA
+  ctx.textAlign = 'center'
+  ctx.fillStyle = '#111315'
+  ctx.font = 'bold 26px serif'
+  ctx.fillText('MONSTER', cx, 200)
+  // Traço vertical estilizado no "O"
+  ctx.fillRect(cx - 34, 178, 3, 24)
+
+  ctx.fillStyle = '#18b6d1'
+  ctx.font = 'bold 14px sans-serif'
+  ctx.fillText('E N E R G Y', cx, 218)
+
+  ctx.fillStyle = '#111315'
+  ctx.font = 'bold 15px sans-serif'
+  ctx.fillText('ULTRA', cx, 236)
+
+  const texture = new THREE.CanvasTexture(canvas)
+  texture.colorSpace = THREE.SRGBColorSpace
+  texture.anisotropy = 4
+  return texture
 }
