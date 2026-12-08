@@ -36,11 +36,11 @@ Bilíngue (PT/EN) e com tema escuro e claro.
 ## 🚀 Rodando localmente
 
 ```bash
-npm install
-npm run dev      # http://localhost:5173
-npm run build    # gera dist/
-npm run preview  # serve o build
-npm run lint
+yarn install
+yarn dev         # http://localhost:5173
+yarn build       # gera dist/
+yarn preview     # serve o build
+yarn lint
 ```
 
 ## ✏️ Onde editar o conteúdo
@@ -73,7 +73,7 @@ src/
 ## ☁️ Deploy
 
 É um site estático: funciona em Vercel, Netlify ou GitHub Pages.
-Na Vercel, importe o repositório com o framework **Vite**, comando `npm run build` e saída `dist`.
+Na Vercel, importe o repositório com o framework **Vite**, comando `yarn build` e saída `dist`.
 
 ---
 
