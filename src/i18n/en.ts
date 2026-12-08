@@ -45,6 +45,7 @@ export const en: Dict = {
   'projects.code': 'Code',
   'projects.case': 'Case study',
   'projects.private': 'Private code',
+  'projects.confidential': 'Internal project · confidential',
   'projects.seeAll': 'See all on GitHub',
   'projects.close': 'Close',
 

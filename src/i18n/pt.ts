@@ -44,6 +44,7 @@ export const pt = {
   'projects.code': 'Código',
   'projects.case': 'Estudo de caso',
   'projects.private': 'Código privado',
+  'projects.confidential': 'Projeto interno · confidencial',
   'projects.seeAll': 'Ver todos no GitHub',
   'projects.close': 'Fechar',
 

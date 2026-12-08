@@ -15,7 +15,7 @@ export const profile = {
   // TODO: revisar com o "Sobre" do LinkedIn.
   // Trechos entre ** ficam destacados na cor de destaque.
   about: {
-    pt: 'Sou desenvolvedor full-stack em Fortaleza. No **Grupo Illa** construo o **Wave** e o **Hermes**, de **C# / .NET** a **React + TypeScript**, transformando processos manuais em sistemas rápidos. Estudo **arquitetura de software** e **IA**, e faço faculdade no **Senac**.',
-    en: "I'm a full-stack developer in Fortaleza, Brazil. At **Grupo Illa** I build **Wave** and **Hermes**, from **C# / .NET** to **React + TypeScript**, turning manual processes into fast systems. I study **software architecture** and **AI**, and I'm in college at **Senac**.",
+    pt: 'Sou desenvolvedor full-stack em Fortaleza. No **Grupo Illa** construo o **Wave** e o **Projeto Mercurius**, de **C# / .NET** a **React + TypeScript**, transformando processos manuais em sistemas rápidos. Estudo **arquitetura de software** e **IA**, e faço faculdade no **Senac**.',
+    en: "I'm a full-stack developer in Fortaleza, Brazil. At **Grupo Illa** I build **Wave** and **Projeto Mercurius**, from **C# / .NET** to **React + TypeScript**, turning manual processes into fast systems. I study **software architecture** and **AI**, and I'm in college at **Senac**.",
   } satisfies L,
 }

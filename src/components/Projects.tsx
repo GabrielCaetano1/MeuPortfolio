@@ -93,9 +93,9 @@ function ProjectLinks({ project, onCase }: { project: Project; onCase?: () => vo
           <Code2 size={15} /> {t('projects.code')}
         </ButtonLink>
       )}
-      {project.private && (
+      {(project.private || project.confidential) && (
         <span className="inline-flex items-center gap-2 rounded-full border border-dashed border-line px-4 py-2 text-sm text-muted">
-          <Lock size={14} /> {t('projects.private')}
+          <Lock size={14} /> {t(project.confidential ? 'projects.confidential' : 'projects.private')}
         </span>
       )}
     </div>

@@ -20,8 +20,8 @@ export const jobs: Job[] = [
     },
     start: '',
     desc: {
-      pt: 'Principal desenvolvedor do Wave, ecossistema digital do grupo com 10 módulos (operação, estoque, eventos, rotinas, finanças e governança) em Next.js, Supabase e .NET. Desenvolvimento do Hermes, plataforma de compras para a rede de restaurantes (matriz e filiais): API em .NET com Clean Architecture, PostgreSQL e integração com WhatsApp; front-end em React + TypeScript com bundle inicial abaixo de 100 KB, substituindo o sistema legado.',
-      en: 'Lead developer of Wave, the group’s digital ecosystem with 10 modules (operations, inventory, events, routines, finance and governance) built with Next.js, Supabase and .NET. Building Hermes, the purchasing platform for the restaurant group (HQ and branches): .NET API with Clean Architecture, PostgreSQL and WhatsApp integration; React + TypeScript front end with an initial bundle under 100 KB, replacing the legacy system.',
+      pt: 'Desenvolvimento de plataformas internas do grupo, entre elas o Wave e o Projeto Mercurius, com back-end em C# / .NET e front-end em React, Next.js e TypeScript.',
+      en: 'Building the group’s internal platforms, including Wave and Projeto Mercurius, with C# / .NET back ends and React, Next.js and TypeScript front ends.',
     },
   },
   {
